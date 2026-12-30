@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Bharat Trust Log</title>
   <link rel="stylesheet" href="/style.css">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@600&family=Alegreya+Sans:wght@400;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Source+Sans+3:wght@400;700&display=swap">
 </head>
 <body>
   <aside class="sidebar">
@@ -23,7 +23,7 @@
   <main>
     <header><div><h1 id="pageTitle">System Overview</h1></div></header>
     <section id="overview" class="page active">
-      <div class="hero"><h2>Check that a government record hasn’t been changed.</h2><p>Type the ID printed on your certificate, land extract or RTI reply. This demo uses made-up records only.</p><button class="primary" onclick="showPage('citizen')">Check a document</button></div>
+      <div class="hero"><div><h2>No government record changes in secret.</h2><p>Check the ID on a certificate, land extract or RTI reply against a signed public log. This demo uses made-up records only.</p><button class="primary" onclick="showPage('citizen')">Check a document</button> <button class="ghost" onclick="showPage('attack')">Try to tamper with it</button></div><div class="tree" aria-hidden="true"><div><i class="root">Signed root</i></div><div><i>H(1,2)</i><i>H(3,4)</i></div><div><i>Record 1</i><i>Record 2</i><i class="bad">Record 3</i><i>Record 4</i></div><p>Change one record and every hash above it changes.</p></div></div>
       <div class="stats" id="stats"></div>
       <article class="panel usage-panel">
         <div class="panel-heading"><div><h3>Protected records across departments</h3><p class="muted">Synthetic demo records only — no real citizen data is stored.</p></div><label class="chart-filter">Group by<select id="usageMetric"><option value="department">Department</option><option value="category">Record type</option><option value="status">Status</option></select></label></div>

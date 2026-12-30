@@ -20,3 +20,29 @@ label{display:block;margin:8px 0}label input,label select,label textarea{display
 #cryptoResult.success>b,.receipt-chip{display:inline-block;border:3px double var(--stamp);color:var(--stamp);padding:2px 12px;transform:rotate(-3deg);font-weight:700}
 img{max-width:100%}.timeline-item{border-bottom:1px solid var(--rule);padding:6px 0}.timeline-item span{display:block;color:var(--soft);font-size:15px}
 .usage-row{display:grid;grid-template-columns:minmax(110px,230px) 1fr 30px;gap:12px;width:100%;border:0;background:none;text-align:left;align-items:center}.usage-track{height:10px}.usage-fill{display:block;height:100%;width:var(--bar-width);background:var(--stamp)}
+
+/* Command-centre theme: overrides the register styles above. */
+:root{--paper:#eef1f8;--ink:#0a1433;--soft:#4d5878;--rule:#d5dbea;--stamp:#4b2bd6;--saffron:#ff9f1c;--ok:#0b7a4b;--bad:#c8102e}
+body{font-family:"Source Sans 3",system-ui,sans-serif}
+h1,h2,h3,h4,.brand strong,.stat b{font-family:Archivo,system-ui,sans-serif;font-stretch:115%;font-weight:800;letter-spacing:-.01em}
+.sidebar{position:fixed;inset:0 auto 0 0;width:250px;margin:0;padding:28px 18px;display:flex;flex-direction:column;background:var(--ink);color:#fff;border-top:6px solid var(--saffron);overflow-y:auto}
+.brand strong{font-size:25px;line-height:1.1;display:block}.brand small,.prototype{color:#aeb8da}
+nav{flex-direction:column;flex-wrap:nowrap;gap:4px;border:0;margin-top:28px;flex:1}
+.nav{color:#c9d1ee;text-align:left;padding:11px 14px;border:0;border-radius:6px}.nav:hover{background:#ffffff14}.nav.active{background:var(--saffron);color:var(--ink);font-weight:700}
+main{margin:0 0 0 250px;max-width:1280px;padding:0 36px}
+.hero{max-width:none;display:grid;grid-template-columns:1.15fr 1fr;gap:36px;align-items:center;padding:44px;border-radius:14px;color:#fff;background:var(--ink);margin-bottom:24px}
+.hero h2{font-size:clamp(34px,4vw,56px);line-height:1.04}.hero p{color:#c9d1ee;font-size:19px}
+.hero .primary,.hero .primary:hover:not(.nav){background:var(--saffron);border-color:var(--saffron);color:var(--ink);font-weight:700}
+.hero .ghost{background:none;color:#fff;border-color:#ffffff66}.hero .ghost:hover:not(.nav){background:#ffffff1a}
+.tree div{display:flex;gap:8px;margin-bottom:24px}.tree i{flex:1;position:relative;font-style:normal;font-size:13px;text-align:center;padding:10px 2px;border:1px solid #7f8ccc;border-radius:5px}
+.tree div+div i::before{content:"";position:absolute;left:50%;top:-25px;height:24px;border-left:1px solid #7f8ccc}
+.tree .root{max-width:180px;margin:auto;border:3px double var(--saffron);color:var(--saffron);font-weight:700}
+.tree .bad{background:var(--bad);border-color:#ff8294}.tree p{font-size:14px;margin:0;text-align:center}
+.stats{border:0;padding:0;gap:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.stat{background:#fff;border-top:4px solid var(--stamp);border-radius:8px;padding:16px}.stat b{display:block;font-size:42px;line-height:1}
+.panel{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:26px;margin-top:24px}.panel-grid{gap:0 24px}
+input,select,textarea,button{border-radius:6px}button{font-weight:700}input,select,textarea{font-weight:400;background:#f8f9fd}
+.primary{padding:10px 22px}.verify-card input,.verify-card .primary{font-size:20px;padding:14px 18px}.verify-card h2{font-size:34px}
+th{background:var(--ink);color:#fff;padding:10px 12px}td{padding:10px 12px}tbody tr:hover{background:#f3f1ff}
+.usage-track{height:18px;background:var(--paper);border-radius:4px;overflow:hidden}
+@media(max-width:850px){.sidebar{position:static;width:auto}nav{flex-direction:row;flex-wrap:wrap;margin-top:14px}main{margin:0;padding:0 14px}.hero{grid-template-columns:1fr;padding:24px}}

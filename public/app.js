@@ -7,7 +7,7 @@ document.querySelectorAll('.nav').forEach(n=>n.onclick=()=>showPage(n.dataset.pa
 async function loadOverview(){
   const [stats,checkpoint,audit,docs]=await Promise.all([api('/api/stats'),api('/api/checkpoint'),api('/api/audit'),api('/api/documents')]);
   $('stats').innerHTML=[['documents','Synthetic records indexed'],['leaves','Transparency leaves'],['departments','Departments'],['amendments','Amendments'],['revocations','Revocations']].map(([k,l])=>`<div class="stat"><b data-count="${stats[k]||0}">0</b><span>${l}</span></div>`).join('');
-  $('stats').querySelectorAll('[data-count]').forEach(node=>node.textContent=node.dataset.count);
+  $('stats').querySelectorAll('[data-count]').forEach(node=>animateCount(node,Number(node.dataset.count)||0));
   $('latestCheckpoint').innerHTML=`<b>Size ${checkpoint.treeSize}</b><br><br>Root: <span>${short(checkpoint.merkleRoot)}</span><br>Log: ${checkpoint.logId}<br>Signature: ${checkpoint.signatureValid?'VALID':'INVALID'}<br>Timestamp: ${checkpoint.timestamp}`;
   $('recentAudit').innerHTML=audit.slice(0,5).map(a=>`<div class="timeline-item"><b>${escapeHtml(a.eventType)}</b><span>${escapeHtml(a.documentId||'System')} · ${escapeHtml(short(a.evidence))}</span></div>`).join('');
   renderUsageChart(docs);
@@ -135,6 +135,8 @@ function renderAttackResult(result){
   $('attackResult').innerHTML=`<div class="simulation-outcome"><div><p class="eyebrow">SIMULATION COMPLETE · ${result.sandboxRolledBack?'RECORD CHANGES ROLLED BACK':'CHECK RESULT'}</p><h4>${escapeHtml(result.outcome)}</h4><p>Affected synthetic record: <code>${escapeHtml(result.affectedRecordId||'checkpoint pair')}</code></p></div></div>${detections.map(item=>`<div class="${item.detectionStatus==='CLEAR'?'success':'alert-box'}"><b>${escapeHtml(item.detectionStatus||'ALERT')} · ${escapeHtml(item.attackCategory||'Monitor result')}</b><p>${escapeHtml(item.evidence||'')}</p>${item.expectedHash?`<p class="hash">Expected: ${escapeHtml(item.expectedHash)}<br>Observed: ${escapeHtml(item.observedHash)}</p>`:''}</div>`).join('')}${result.conflictingCheckpoints?`<div class="split-view"><b>Conflicting signed checkpoint evidence · size ${result.conflictingCheckpoints.treeSize}</b><p>Root A: <code>${escapeHtml(result.conflictingCheckpoints.firstRoot)}</code> · signature ${result.conflictingCheckpoints.firstSignatureValid?'VALID':'INVALID'}</p><p>Root B: <code>${escapeHtml(result.conflictingCheckpoints.secondRoot)}</code> · signature ${result.conflictingCheckpoints.secondSignatureValid?'VALID':'INVALID'}</p></div>`:''}`;
   loadOverview().catch(()=>{});
 }
+function updateTopbarDate(){const node=$('topbarDate');if(node)node.textContent=new Intl.DateTimeFormat('en-IN',{day:'2-digit',month:'short',year:'numeric'}).format(new Date()).toUpperCase()+' · IST'}
+updateTopbarDate();
 loadOverview();
 const verificationLinkId=new URLSearchParams(location.search).get('verify');
 if(verificationLinkId){showPage('citizen');$('verifyId').value=verificationLinkId;verifyId(verificationLinkId)}
